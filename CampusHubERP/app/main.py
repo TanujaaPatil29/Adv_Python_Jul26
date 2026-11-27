@@ -1,3 +1,5 @@
+import asyncio
+
 from app.models.student import Student
 from app.models.faculty import Faculty
 from app.models.course import Course
@@ -8,11 +10,15 @@ from app.services.faculty_service import add_faculty
 from app.services.course_service import add_course
 from app.services.enrollment_service import add_enrollment
 
-from app.services.concurrent_service import generate_reports_parallel
+from app.services.async_service import (
+    load_all_data,
+    generate_all_reports
+)
+
 from app.services.analytics_service import calculate_analytics
 
 
-if __name__ == "__main__":
+async def main():
 
     student = Student(
         "ST001", "Tanuja Patil", 20,
@@ -33,8 +39,17 @@ if __name__ == "__main__":
     enrollment = Enrollment("EN001", student, course)
     add_enrollment(enrollment)
 
-    print("\nGenerating reports...")
-    generate_reports_parallel()
+    print("\nLoading all data...")
+    data = await load_all_data()
+
+    print("\nData loaded successfully.")
+
+    print("\nGenerating asynchronous reports...")
+    await generate_all_reports()
 
     print("\nCalculating analytics...")
     calculate_analytics()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
