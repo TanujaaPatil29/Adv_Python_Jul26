@@ -1,32 +1,40 @@
-from app.models.student import Student, StudentIterator
+from app.models.student import Student
 from app.models.faculty import Faculty
 from app.models.course import Course
+from app.models.enrollment import Enrollment
 
-from app.services.student_service import add_student, students
+from app.services.student_service import add_student
 from app.services.faculty_service import add_faculty
 from app.services.course_service import add_course
+from app.services.enrollment_service import add_enrollment
 
-from app.utils.file_manager import generate_reports
+from app.services.concurrent_service import generate_reports_parallel
+from app.services.analytics_service import calculate_analytics
 
 
-student = Student(
-    "ST001", "Tanuja Patil", 20,
-    "tanuja@gmail.com", "Computer Science"
-)
+if __name__ == "__main__":
 
-faculty = Faculty(
-    "FC001", "Rahul Sharma", 35,
-    "rahul@gmail.com", "Computer Science"
-)
+    student = Student(
+        "ST001", "Tanuja Patil", 20,
+        "tanuja@gmail.com", "Computer Science"
+    )
 
-course = Course("CS101", "Python Programming", 4)
+    faculty = Faculty(
+        "FC001", "Rahul Sharma", 35,
+        "rahul@gmail.com", "Computer Science"
+    )
 
-add_student(student)
-add_faculty(faculty)
-add_course(course)
+    course = Course("CS101", "Python Programming", 4)
 
-print("\nStudents using custom iterator:")
-for item in StudentIterator(students):
-    item.display_details()
+    add_student(student)
+    add_faculty(faculty)
+    add_course(course)
 
-generate_reports()
+    enrollment = Enrollment("EN001", student, course)
+    add_enrollment(enrollment)
+
+    print("\nGenerating reports...")
+    generate_reports_parallel()
+
+    print("\nCalculating analytics...")
+    calculate_analytics()
