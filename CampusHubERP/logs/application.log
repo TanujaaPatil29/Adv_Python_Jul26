@@ -2,3 +2,31 @@
 2026-11-28 11:29:37,529 - INFO - Faculty Added: FC001
 2026-11-28 11:29:37,537 - INFO - Course Added: CS101
 2026-11-28 11:33:23,878 - INFO - Enrollment Created: EN001
+2026-11-28 11:47:30,016 - INFO - WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-28 11:47:30,017 - INFO - Press CTRL+C to quit
+2026-11-28 11:47:30,021 - INFO -  * Restarting with stat
+2026-11-28 11:47:31,349 - WARNING -  * Debugger is active!
+2026-11-28 11:47:31,354 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 11:50:18,047 - INFO - 127.0.0.1 - - [28/Nov/2026 11:50:18] "GET /students HTTP/1.1" 200 -
+2026-11-28 11:50:59,240 - INFO - 127.0.0.1 - - [28/Nov/2026 11:50:59] "GET /faculty HTTP/1.1" 200 -
+2026-11-28 11:51:20,124 - INFO - 127.0.0.1 - - [28/Nov/2026 11:51:20] "GET /courses HTTP/1.1" 200 -
+2026-11-28 11:51:49,946 - INFO - 127.0.0.1 - - [28/Nov/2026 11:51:49] "GET /enrollments HTTP/1.1" 200 -
+2026-11-28 11:52:20,800 - INFO - Student Added: ST002
+2026-11-28 11:52:20,801 - INFO - 127.0.0.1 - - [28/Nov/2026 11:52:20] "POST /students HTTP/1.1" 400 -
+2026-11-28 11:57:10,719 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\app\\api\\student.py', reloading
+2026-11-28 11:57:11,177 - INFO -  * Restarting with stat
+2026-11-28 11:57:13,400 - WARNING -  * Debugger is active!
+2026-11-28 11:57:13,410 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 11:57:38,330 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\app\\api\\faculty.py', reloading
+2026-11-28 11:57:38,552 - INFO -  * Restarting with stat
+2026-11-28 11:57:44,749 - WARNING -  * Debugger is active!
+2026-11-28 11:57:44,759 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 11:58:02,383 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\app\\api\\courses.py', reloading
+2026-11-28 11:58:02,618 - INFO -  * Restarting with stat
+2026-11-28 11:58:04,547 - WARNING -  * Debugger is active!
+2026-11-28 11:58:04,552 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 11:58:24,048 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\app\\api\\enrollments.py', reloading
+2026-11-28 11:58:24,260 - INFO -  * Restarting with stat
+2026-11-28 11:58:25,716 - WARNING -  * Debugger is active!
+2026-11-28 11:58:25,719 - INFO -  * Debugger PIN: 135-801-364
