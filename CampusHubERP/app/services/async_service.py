@@ -1,33 +1,34 @@
 import asyncio
 
-from app.services.student_service import students
-from app.services.faculty_service import faculty_members
-from app.services.course_service import courses
-from app.services.enrollment_service import enrollments
+from app.services.student_service import list_students
+from app.services.faculty_service import list_faculty
+from app.services.course_service import list_courses
+from app.services.enrollment_service import list_enrollments
+
+from app.utils.file_manager import ReportWriter
+from app.utils.generators import (
+    student_report, faculty_report, course_report
+)
 
 
 async def load_students():
-    print("Loading Students...")
     await asyncio.sleep(1)
-    return students
+    return list_students()
 
 
 async def load_faculty():
-    print("Loading Faculty...")
     await asyncio.sleep(1)
-    return faculty_members
+    return list_faculty()
 
 
 async def load_courses():
-    print("Loading Courses...")
     await asyncio.sleep(1)
-    return courses
+    return list_courses()
 
 
 async def load_enrollments():
-    print("Loading Enrollments...")
     await asyncio.sleep(1)
-    return enrollments
+    return list_enrollments()
 
 
 async def load_all_data():
@@ -37,12 +38,6 @@ async def load_all_data():
         load_courses(),
         load_enrollments()
     )
-from app.utils.file_manager import ReportWriter
-from app.utils.generators import (
-    student_report,
-    faculty_report,
-    course_report
-)
 
 
 def write_report(filename, records):
@@ -78,4 +73,4 @@ async def generate_all_reports():
         generate_faculty_report(),
         generate_course_report()
     )
-    print("All Reports Generated Successfully.")    
+    print("All Reports Generated Successfully.")

@@ -1,8 +1,9 @@
 from multiprocessing import Pool
-from app.services.student_service import students
-from app.services.faculty_service import faculty_members
-from app.services.course_service import courses
-from app.services.enrollment_service import enrollments
+
+from app.services.student_service import list_students
+from app.services.faculty_service import list_faculty
+from app.services.course_service import list_courses
+from app.services.enrollment_service import list_enrollments
 
 
 def count_records(records):
@@ -11,10 +12,10 @@ def count_records(records):
 
 def calculate_analytics():
     data = [
-        students,
-        faculty_members,
-        courses,
-        enrollments
+        list_students(),
+        list_faculty(),
+        list_courses(),
+        list_enrollments()
     ]
 
     with Pool(processes=4) as pool:

@@ -1,48 +1,44 @@
-from app.utils.decorators import log_decorator, time_decorator
+from app.database import repository
+from app.core.validators import validate_student_id, validate_email
+from app.utils.logger import log_activity
 
-students = []
 
-
-@log_decorator
-@time_decorator
 def add_student(student):
-    students.append(student)
-    print("Student added successfully")
+    data = student.to_dict()
+    validate_student_id(data["student_id"])
+    validate_email(data["email"])
+    result = repository.add_record("student", data)
+    log_activity("Student Added: " + data["student_id"])
+    return result
 
 
-@log_decorator
-@time_decorator
+def get_student(student_id):
+    return repository.get_record("student", student_id)
+
+
 def remove_student(student_id):
-    global students
-    students = [s for s in students if s.student_id != student_id]
-    print("Student removed")
+    result = repository.delete_record("student", student_id)
+    if result:
+        log_activity("Student Deleted: " + student_id)
+    return result
 
 
-@log_decorator
-@time_decorator
 def update_student(student_id, **updates):
-    for s in students:
-        if s.student_id == student_id:
-            for key, value in updates.items():
-                setattr(s, key, value)
-            print("Student updated")
-            return
-    print("Student not found")
+    if "email" in updates:
+        validate_email(updates["email"])
+    result = repository.update_record("student", student_id, updates)
+    if result:
+        log_activity("Student Updated: " + student_id)
+    return result
 
 
-@log_decorator
-@time_decorator
 def list_students(department=None):
-    records = students
-
+    records = repository.get_all("student")
     if department:
         records = list(filter(
-            lambda s: s.department == department, records
+            lambda s: s["department"] == department, records
         ))
+    return sorted(records, key=lambda s: s["name"])
 
-    records = sorted(records, key=lambda s: s.name)
 
-    for name in map(lambda s: s.name.upper(), records):
-        print(name)
-
-    return records
+students = []

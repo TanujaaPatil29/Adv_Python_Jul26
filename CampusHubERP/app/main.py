@@ -1,4 +1,8 @@
+
 import asyncio
+
+from app.database.db import init_db
+from app.database import repository
 
 from app.models.student import Student
 from app.models.faculty import Faculty
@@ -20,6 +24,8 @@ from app.services.analytics_service import calculate_analytics
 
 async def main():
 
+    init_db()
+
     student = Student(
         "ST001", "Tanuja Patil", 20,
         "tanuja@gmail.com", "Computer Science"
@@ -32,12 +38,19 @@ async def main():
 
     course = Course("CS101", "Python Programming", 4)
 
-    add_student(student)
-    add_faculty(faculty)
-    add_course(course)
+    if not repository.get_record("student", "ST001"):
+        add_student(student)
+
+    if not repository.get_record("faculty", "FC001"):
+        add_faculty(faculty)
+
+    if not repository.get_record("course", "CS101"):
+        add_course(course)
 
     enrollment = Enrollment("EN001", student, course)
-    add_enrollment(enrollment)
+
+    if not repository.get_record("enrollment", "EN001"):
+        add_enrollment(enrollment)
 
     print("\nLoading all data...")
     data = await load_all_data()

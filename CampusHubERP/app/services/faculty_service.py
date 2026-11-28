@@ -1,50 +1,44 @@
-from app.utils.decorators import log_decorator, time_decorator
+from app.database import repository
+from app.core.validators import validate_faculty_id, validate_email
+from app.utils.logger import log_activity
 
-faculty_members = []
 
-
-@log_decorator
-@time_decorator
 def add_faculty(faculty):
-    faculty_members.append(faculty)
-    print("Faculty added successfully")
+    data = faculty.to_dict()
+    validate_faculty_id(data["faculty_id"])
+    validate_email(data["email"])
+    result = repository.add_record("faculty", data)
+    log_activity("Faculty Added: " + data["faculty_id"])
+    return result
 
 
-@log_decorator
-@time_decorator
+def get_faculty(faculty_id):
+    return repository.get_record("faculty", faculty_id)
+
+
 def remove_faculty(faculty_id):
-    global faculty_members
-    faculty_members = [
-        f for f in faculty_members if f.faculty_id != faculty_id
-    ]
-    print("Faculty removed")
+    result = repository.delete_record("faculty", faculty_id)
+    if result:
+        log_activity("Faculty Deleted: " + faculty_id)
+    return result
 
 
-@log_decorator
-@time_decorator
 def update_faculty(faculty_id, **updates):
-    for f in faculty_members:
-        if f.faculty_id == faculty_id:
-            for key, value in updates.items():
-                setattr(f, key, value)
-            print("Faculty updated")
-            return
-    print("Faculty not found")
+    if "email" in updates:
+        validate_email(updates["email"])
+    result = repository.update_record("faculty", faculty_id, updates)
+    if result:
+        log_activity("Faculty Updated: " + faculty_id)
+    return result
 
 
-@log_decorator
-@time_decorator
 def list_faculty(department=None):
-    records = faculty_members
-
+    records = repository.get_all("faculty")
     if department:
         records = list(filter(
-            lambda f: f.department == department, records
+            lambda f: f["department"] == department, records
         ))
+    return sorted(records, key=lambda f: f["name"])
 
-    records = sorted(records, key=lambda f: f.name)
 
-    for name in map(lambda f: f.name.upper(), records):
-        print(name)
-
-    return records
+faculty_members = []

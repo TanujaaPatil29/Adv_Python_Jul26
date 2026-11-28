@@ -7,7 +7,11 @@ DATA_DIR.mkdir(exist_ok=True)
 
 
 def save_json(filename, records):
-    data = [record.to_dict() for record in records]
+    data = [
+        record.to_dict() if hasattr(record, "to_dict") else record
+        for record in records
+    ]
+
     with open(DATA_DIR / filename, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4)
 

@@ -1,43 +1,39 @@
-from app.utils.decorators import log_decorator, time_decorator
+from app.database import repository
+from app.core.validators import validate_course_code
+from app.utils.logger import log_activity
+
+
+def add_course(course):
+    data = course.to_dict()
+    validate_course_code(data["course_code"])
+    result = repository.add_record("course", data)
+    log_activity("Course Added: " + data["course_code"])
+    return result
+
+
+def get_course(course_code):
+    return repository.get_record("course", course_code)
+
+
+def remove_course(course_code):
+    result = repository.delete_record("course", course_code)
+    if result:
+        log_activity("Course Deleted: " + course_code)
+    return result
+
+
+def update_course(course_code, **updates):
+    result = repository.update_record("course", course_code, updates)
+    if result:
+        log_activity("Course Updated: " + course_code)
+    return result
+
+
+def list_courses():
+    return sorted(
+        repository.get_all("course"),
+        key=lambda c: c["course_name"]
+    )
+
 
 courses = []
-
-
-@log_decorator
-@time_decorator
-def add_course(course):
-    courses.append(course)
-    print("Course added successfully")
-
-
-@log_decorator
-@time_decorator
-def remove_course(course_code):
-    global courses
-    courses = [
-        c for c in courses if c.course_code != course_code
-    ]
-    print("Course removed")
-
-
-@log_decorator
-@time_decorator
-def update_course(course_code, **updates):
-    for c in courses:
-        if c.course_code == course_code:
-            for key, value in updates.items():
-                setattr(c, key, value)
-            print("Course updated")
-            return
-    print("Course not found")
-
-
-@log_decorator
-@time_decorator
-def list_courses():
-    records = sorted(courses, key=lambda c: c.course_name)
-
-    for name in map(lambda c: c.course_name.upper(), records):
-        print(name)
-
-    return records

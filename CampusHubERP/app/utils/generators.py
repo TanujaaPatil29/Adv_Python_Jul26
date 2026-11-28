@@ -13,19 +13,21 @@ student_id = id_generator("ST")
 faculty_id = id_generator("FC")
 course_id = id_generator("CS")
 
+from app.services.student_service import list_students
+from app.services.faculty_service import list_faculty
+from app.services.course_service import list_courses
+
+
 def student_report():
-    from app.services.student_service import students
-    for student in students:
-        yield student.to_dict()
+    for student in list_students():
+        yield student
 
 
 def faculty_report():
-    from app.services.faculty_service import faculty_members
-    for faculty in faculty_members:
-        yield faculty.to_dict()
+    for faculty in list_faculty():
+        yield faculty
 
 
 def course_report():
-    from app.services.course_service import courses
-    for course in courses:
-        yield course.to_dict()
+    for course in list_courses():
+        yield course
