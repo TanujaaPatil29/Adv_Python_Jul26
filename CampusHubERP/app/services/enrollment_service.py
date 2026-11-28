@@ -1,19 +1,40 @@
+
+import re
+
 from app.database import repository
-from app.utils.logger import log_activity
+from app.core.validators import validate_student_id, validate_course_code
+from app.utils.logger import log_activity, log_error
 
 
 def add_enrollment(enrollment):
-    data = enrollment.to_dict()
+    try:
+        data = enrollment.to_dict()
 
-    if not repository.get_record("student", data["student_id"]):
-        raise ValueError("Student not found")
+        enrollment_id = data["enrollment_id"]
+        student_id = validate_student_id(data["student_id"])
+        course_code = validate_course_code(data["course_code"])
 
-    if not repository.get_record("course", data["course_code"]):
-        raise ValueError("Course not found")
+        if not isinstance(enrollment_id, str) or not re.fullmatch(
+            r"EN\d{3}", enrollment_id
+        ):
+            raise ValueError("Invalid Enrollment ID. Example: EN001")
 
-    result = repository.add_record("enrollment", data)
-    log_activity("Enrollment Created: " + data["enrollment_id"])
-    return result
+        if repository.get_record("enrollment", enrollment_id):
+            raise ValueError("Enrollment ID already exists")
+
+        if not repository.get_record("student", student_id):
+            raise ValueError("Student not found")
+
+        if not repository.get_record("course", course_code):
+            raise ValueError("Course not found")
+
+        result = repository.add_record("enrollment", data)
+        log_activity("Enrollment Created: " + enrollment_id)
+        return result
+
+    except Exception as error:
+        log_error(str(error))
+        raise
 
 
 def enroll_student(enrollment):

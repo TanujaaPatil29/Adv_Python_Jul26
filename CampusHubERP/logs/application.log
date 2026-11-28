@@ -30,3 +30,78 @@
 2026-11-28 11:58:24,260 - INFO -  * Restarting with stat
 2026-11-28 11:58:25,716 - WARNING -  * Debugger is active!
 2026-11-28 11:58:25,719 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 11:58:51,942 - INFO - Student Added: ST003
+2026-11-28 11:58:51,946 - INFO - 127.0.0.1 - - [28/Nov/2026 11:58:51] "POST /students HTTP/1.1" 201 -
+2026-11-28 11:59:31,143 - INFO - Faculty Added: FC002
+2026-11-28 11:59:31,144 - INFO - 127.0.0.1 - - [28/Nov/2026 11:59:31] "POST /faculty HTTP/1.1" 201 -
+2026-11-28 11:59:47,782 - INFO - Course Added: CS102
+2026-11-28 11:59:47,783 - INFO - 127.0.0.1 - - [28/Nov/2026 11:59:47] "POST /courses HTTP/1.1" 201 -
+2026-11-28 11:59:58,390 - INFO - Enrollment Created: EN002
+2026-11-28 11:59:58,390 - INFO - 127.0.0.1 - - [28/Nov/2026 11:59:58] "POST /enrollments HTTP/1.1" 201 -
+2026-11-28 12:00:26,369 - INFO - Student Updated: ST003
+2026-11-28 12:00:26,370 - INFO - 127.0.0.1 - - [28/Nov/2026 12:00:26] "PUT /students/ST003 HTTP/1.1" 200 -
+2026-11-28 12:00:43,513 - INFO - Faculty Updated: FC002
+2026-11-28 12:00:43,513 - INFO - 127.0.0.1 - - [28/Nov/2026 12:00:43] "PUT /faculty/FC002 HTTP/1.1" 200 -
+2026-11-28 12:00:52,851 - INFO - Course Updated: CS102
+2026-11-28 12:00:52,851 - INFO - 127.0.0.1 - - [28/Nov/2026 12:00:52] "PUT /courses/CS102 HTTP/1.1" 200 -
+2026-11-28 12:02:07,351 - INFO - Student Deleted: ST003
+2026-11-28 12:02:07,352 - INFO - 127.0.0.1 - - [28/Nov/2026 12:02:07] "DELETE /students/ST003 HTTP/1.1" 200 -
+2026-11-28 12:02:16,627 - INFO - Faculty Deleted: FC002
+2026-11-28 12:02:16,628 - INFO - 127.0.0.1 - - [28/Nov/2026 12:02:16] "DELETE /faculty/FC002 HTTP/1.1" 200 -
+2026-11-28 12:02:25,122 - INFO - Course Deleted: CS102
+2026-11-28 12:02:25,123 - INFO - 127.0.0.1 - - [28/Nov/2026 12:02:25] "DELETE /courses/CS102 HTTP/1.1" 200 -
+2026-11-28 12:02:37,576 - INFO - 127.0.0.1 - - [28/Nov/2026 12:02:37] "DELETE /enrollments/EN002 HTTP/1.1" 200 -
+2026-11-28 12:21:56,641 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\tests\\test_student.py', reloading
+2026-11-28 12:21:57,082 - INFO -  * Restarting with stat
+2026-11-28 12:21:59,636 - WARNING -  * Debugger is active!
+2026-11-28 12:21:59,643 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 12:24:58,983 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\tests\\test_faculty.py', reloading
+2026-11-28 12:24:59,244 - INFO -  * Restarting with stat
+2026-11-28 12:25:01,224 - WARNING -  * Debugger is active!
+2026-11-28 12:25:01,231 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 12:26:32,030 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\tests\\test_course.py', reloading
+2026-11-28 12:26:32,260 - INFO -  * Restarting with stat
+2026-11-28 12:26:34,009 - WARNING -  * Debugger is active!
+2026-11-28 12:26:34,021 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 12:28:53,615 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\tests\\test_enrollment.py', reloading
+2026-11-28 12:28:53,796 - INFO -  * Restarting with stat
+2026-11-28 12:28:55,923 - WARNING -  * Debugger is active!
+2026-11-28 12:28:55,927 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 12:49:54,671 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\app\\core\\validators.py', reloading
+2026-11-28 12:49:55,071 - INFO -  * Restarting with stat
+2026-11-28 12:49:57,171 - WARNING -  * Debugger is active!
+2026-11-28 12:49:57,177 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 12:59:39,385 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\app\\services\\enrollment_service.py', reloading
+2026-11-28 12:59:39,627 - INFO -  * Restarting with stat
+2026-11-28 12:59:41,630 - WARNING -  * Debugger is active!
+2026-11-28 12:59:41,635 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 12:59:49,472 - ERROR - Enrollment ID already exists
+2026-11-28 12:59:49,498 - ERROR - Student not found
+2026-11-28 13:02:58,224 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\tests\\test_enrollment.py', reloading
+2026-11-28 13:02:58,382 - INFO -  * Restarting with stat
+2026-11-28 13:03:00,405 - WARNING -  * Debugger is active!
+2026-11-28 13:03:00,414 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 13:04:05,928 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\tests\\test_enrollment.py', reloading
+2026-11-28 13:04:06,073 - INFO -  * Restarting with stat
+2026-11-28 13:04:07,773 - WARNING -  * Debugger is active!
+2026-11-28 13:04:07,780 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 13:05:52,766 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\tests\\test_enrollment.py', reloading
+2026-11-28 13:05:52,944 - INFO -  * Restarting with stat
+2026-11-28 13:05:54,317 - WARNING -  * Debugger is active!
+2026-11-28 13:05:54,322 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 13:06:06,773 - ERROR - Student not found
+2026-11-28 13:56:35,122 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\app\\services\\student_service.py', reloading
+2026-11-28 13:56:35,537 - INFO -  * Restarting with stat
+2026-11-28 13:56:37,297 - WARNING -  * Debugger is active!
+2026-11-28 13:56:37,308 - INFO -  * Debugger PIN: 135-801-364
+2026-11-28 13:56:44,484 - ERROR - Student not found
+2026-11-28 13:56:44,488 - ERROR - Student ID already exists
+2026-11-28 13:57:31,880 - INFO -  * Detected change in 'C:\\Users\\HP\\OneDrive\\Documents\\Adv_Python_Jul26\\CampusHubERP\\app\\services\\student_service.py', reloading
+2026-11-28 13:57:32,108 - INFO -  * Restarting with stat
+2026-11-28 13:57:42,214 - ERROR - Student not found
+2026-11-28 13:58:38,794 - ERROR - Student not found
+2026-11-28 13:58:38,814 - ERROR - Student ID already exists
+2026-11-28 13:59:48,935 - ERROR - Student not found
+2026-11-28 14:01:40,529 - ERROR - Student not found
+2026-11-28 14:03:36,083 - ERROR - Student not found
+2026-11-28 14:12:01,047 - ERROR - Student not found
